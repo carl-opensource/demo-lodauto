@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lodauto · Bergamo (demo)</title>
+<meta name="description" content="Demo di restyling non ufficiale per Lodauto S.p.A., realizzata da CarlHost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--silver:#E8EAED;--silver2:#D9DDE2;--ink:#0F1114;--petrol:#1F3A4D;--petrol2:#152B3A;--steel:#6B737C;--go:#2E9E6A;--stop:#B4483C;--line:rgba(15,17,20,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Red Hat Display",system-ui,sans-serif;background:var(--silver);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--petrol);outline-offset:3px;border-radius:4px}
+.demo{background:var(--ink);color:#b9c0c7;font-size:12.5px;text-align:center;padding:7px 14px}.demo b{color:#fff}.demo a{color:#9fc2da}
+.top{position:sticky;top:0;z-index:40;background:rgba(232,234,237,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1320px;margin:0 auto;padding:12px clamp(16px,4vw,44px);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{text-decoration:none;font-weight:900;font-size:23px;letter-spacing:.12em}
+.logo small{display:block;font-size:10.5px;letter-spacing:.06em;font-weight:500;color:var(--steel)}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;font-size:14.5px;padding:9px 13px;border-radius:10px;font-weight:500}
+.nav a:hover{background:var(--silver2)}
+.nav .wa{background:var(--petrol);color:#fff;font-weight:600}.nav .wa:hover{background:var(--petrol2)}
+@media(max-width:880px){.nav a:not(.wa){display:none}}
+
+.hero{max-width:1320px;margin:0 auto;padding:clamp(24px,4vw,44px) clamp(16px,4vw,44px) clamp(40px,5vw,70px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;min-height:calc(100vh - 90px)}
+.hero h1{font-weight:850;font-size:clamp(46px,6vw,96px);letter-spacing:-.04em;line-height:.95}
+.hero h1 i{font-style:italic;font-weight:500}
+.hero p{margin-top:22px;font-size:clamp(16px,1.3vw,19px);color:#3c444c;max-width:480px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 21px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid transparent}
+.btn.p{background:var(--petrol);color:#fff}.btn.p:hover{background:var(--petrol2)}
+.btn.o{border-color:var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px}
+.gauge{position:relative;aspect-ratio:1/1;max-height:78vh;width:100%;margin:0 auto}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.readout{position:absolute;left:50%;top:50%;transform:translate(-50%,-38%);text-align:center;pointer-events:none;color:#fff;width:52%}
+.readout .now{font-weight:800;font-size:clamp(34px,4.2vw,62px);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.readout .st{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-weight:600;font-size:clamp(13px,1.1vw,16px)}
+.readout .st i{width:9px;height:9px;border-radius:50%;background:var(--go);box-shadow:0 0 0 4px rgba(46,158,106,.25)}
+.readout .st.off i{background:var(--stop);box-shadow:0 0 0 4px rgba(180,72,60,.25)}
+.readout .nx{font-size:clamp(12px,1vw,14px);color:#9aa6b1;margin-top:6px}
+.ctrls{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{border:0;background:none;padding:8px 13px;border-radius:9px;font-size:14px;font-weight:600;color:var(--steel)}
+.seg button.on{background:var(--ink);color:#fff}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.gauge{max-width:560px}}
+
+.sec{max-width:1320px;margin:0 auto;padding:clamp(80px,10vw,140px) clamp(16px,4vw,44px)}
+.sec h2{font-weight:850;font-size:clamp(38px,5vw,76px);letter-spacing:-.04em;line-height:.98;max-width:900px}
+.sub{margin-top:16px;max-width:620px;font-size:clamp(16px,1.3vw,18.5px);color:#3c444c}
+/* road timeline */
+.road{position:relative;margin-top:56px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:12px}
+.road ol{list-style:none;display:flex;gap:0;min-width:1180px;position:relative}
+.road ol::before{content:"";position:absolute;left:0;right:0;top:27px;height:14px;background:var(--ink);border-radius:3px}
+.road ol::after{content:"";position:absolute;left:0;right:0;top:33px;height:2px;background:repeating-linear-gradient(90deg,#fff 0 22px,transparent 22px 44px)}
+.road li{flex:1;padding:64px 18px 0 0;position:relative}
+.road li::before{content:"";position:absolute;left:0;top:18px;width:2px;height:32px;background:var(--petrol)}
+.road b{display:block;font-weight:850;font-size:30px;letter-spacing:-.03em;line-height:1}
+.road p{font-size:14.5px;color:#3c444c;margin-top:8px;max-width:220px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:220px;gap:12px;margin-top:48px}
+.gal figure{overflow:hidden;border-radius:16px;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-weight:600;font-size:14px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.g1{grid-column:span 7;grid-row:span 2}.g2{grid-column:span 5}.g3{grid-column:span 5}.g4{grid-column:span 4}.g5{grid-column:span 4}.g6{grid-column:span 4}
+@media(max-width:800px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.g1{grid-column:span 2}.g2,.g3,.g4,.g5,.g6{grid-column:span 1;grid-row:auto}}
+/* service */
+.svc{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,70px);margin-top:48px;align-items:center}
+.svc img{width:100%;border-radius:18px;display:block}
+.list{display:flex;flex-direction:column}
+.list div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
+.list div span:last-child{color:var(--steel);font-size:14.5px;text-align:right}
+@media(max-width:900px){.svc{grid-template-columns:1fr}}
+/* sedi */
+.sedi{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
+.sede{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.sede h3{font-weight:800;font-size:26px;letter-spacing:-.02em}
+.sede .ad{color:var(--steel);margin:4px 0 14px}
+.sede table{width:100%;border-collapse:collapse;font-size:14.5px}
+.sede td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.sede td:last-child{text-align:right;color:#3c444c}
+@media(max-width:760px){.sedi{grid-template-columns:1fr}}
+.wa{background:var(--petrol);color:#fff}
+.wa .sec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.wa .sub{color:#c3d3de}
+.box{background:var(--petrol2);border-radius:20px;padding:clamp(20px,3vw,30px)}
+.box .lb{font-size:13px;color:#9fb7c8;margin-bottom:8px}
+.box .seg{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);margin-bottom:16px;flex-wrap:wrap}
+.box .seg button{color:#c3d3de}.box .seg button.on{background:#fff;color:var(--ink)}
+.bub{background:#DCF8C6;color:#111b21;border-radius:14px 14px 4px 14px;padding:14px 16px;font-size:15px;margin-bottom:18px}
+.wa .btn.p{background:#fff;color:var(--ink)}.wa .btn.p:hover{background:#e6ecf0}
+@media(max-width:900px){.wa .sec{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#8d969f;font-size:13.5px}
+footer .in{max-width:1320px;margin:0 auto;padding:40px clamp(16px,4vw,44px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+footer b{color:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform 1s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo di restyling</b> non ufficiale per Lodauto S.p.A., realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Storia, foto e orari dal sito attuale.</div>
+<header class="top"><div class="in">
+  <a class="logo" href="#top">LODAUTO<small>Bergamo · dal 1972</small></a>
+  <nav class="nav" aria-label="Principale"><a href="#storia">La storia</a><a href="#service">Service</a><a href="#sedi">Sedi e orari</a><a href="tel:+390354232611">035 4232611</a><a class="wa" href="#whatsapp">WhatsApp</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <h1 class="rv">Il cliente <i>non può</i> attendere.</h1>
+    <p class="rv">È la filosofia di Lodauto da oltre cinquant'anni. Concessionaria e officina autorizzata Mercedes-Benz, AMG, smart e OMODA | JAECOO a Bergamo e Zingonia: il quadrante qui accanto ti dice, in questo momento, chi è aperto.</p>
+    <div class="cta rv">
+      <a class="btn p" href="#whatsapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Scrivici su WhatsApp</a>
+      <a class="btn o" href="tel:+390354232610">Prenota il service</a>
+    </div>
+  </div>
+  <div class="gauge rv" aria-label="Quadrante degli orari di apertura">
+    <canvas id="gl"></canvas>
+    <div class="readout" aria-live="polite"><div class="now" id="now">--:--</div><div class="st" id="st"><i></i><span>...</span></div><div class="nx" id="nx"></div></div>
+    <div class="ctrls">
+      <div class="seg" id="sSede"><button class="on" data-v="bg">Bergamo</button><button data-v="zg">Zingonia</button></div>
+      <div class="seg" id="sRep"><button class="on" data-v="vendita">Vendita</button><button data-v="service">Service</button><button data-v="ricambi">Ricambi</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="storia" style="padding-top:clamp(40px,6vw,80px)">
+  <h2 class="rv">Da una carrozzeria di Brembate a Mercedes-Benz.</h2>
+  <p class="sub rv">Elio Lodovici, ultimo di sette fratelli, apre carrozzeria e officina a Brembate. Il resto è una strada lunga oltre cinquant'anni.</p>
+  <div class="road rv"><ol>
+    <li><b>1969</b><p>La carrozzeria si sposta a Capriate San Gervasio, vicino al casello, con il soccorso stradale.</p></li>
+    <li><b>1972</b><p>Nasce Lodauto Sas: import di Moskvič, ZAZ, Volga, poi Hanomag Henschel, Mazda, Saab e Jeep.</p></li>
+    <li><b>1974</b><p>La concessione per veicoli industriali, commerciali e autobus della casa tedesca.</p></li>
+    <li><b>1985</b><p>Arrivano le vetture Mercedes-Benz e apre la filiale di Zingonia-Verdellino.</p></li>
+    <li><b>1988</b><p>Lodauto diventa Società per Azioni.</p></li>
+    <li><b>Anni '90</b><p>Adam Lodovici alla direzione commerciale: le flotte aziendali fanno crescere il gruppo.</p></li>
+    <li><b>Oggi</b><p>Mercedes-Benz, AMG, smart, OMODA | JAECOO e la nuova sede di Bergamo città.</p></li>
+  </ol></div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <h2 class="rv">Le nostre auto, a casa nostra.</h2>
+  <div class="gal">
+    <figure class="g1 rv"><img src="img/i41.jpg" alt="Mercedes-Benz Lodauto a Bergamo" loading="lazy"><figcaption>Bergamo</figcaption></figure>
+    <figure class="g2 rv"><img src="img/i38.jpg" alt="Mercedes-Benz CLE Coupé" loading="lazy"></figure>
+    <figure class="g3 rv"><img src="img/i39.jpg" alt="Mercedes-Benz Classe E" loading="lazy"></figure>
+    <figure class="g4 rv"><img src="img/i37.jpg" alt="Mercedes-Benz GLE" loading="lazy"></figure>
+    <figure class="g5 rv"><img src="img/i42.jpg" alt="Mercedes-Benz GLA Lodauto" loading="lazy"></figure>
+    <figure class="g6 rv"><img src="img/i40.jpg" alt="OMODA e JAECOO da Lodauto" loading="lazy"><figcaption>OMODA | JAECOO</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="service" style="padding-top:0">
+  <h2 class="rv">Service senza attese.</h2>
+  <div class="svc">
+    <img class="rv" src="img/i33.jpg" alt="Tecnico Mercedes-Benz al lavoro su una GLE" loading="lazy">
+    <div class="list rv">
+      <div><span>Tagliando Mercedes-Benz e smart</span><span>prenotabile online</span></div>
+      <div><span>Pacchetti tagliando Lodauto</span><span>Mercedes-Benz e smart</span></div>
+      <div><span>Service Care e Complete Care</span><span>accordi di assistenza</span></div>
+      <div><span>Carrozzeria</span><span>auto e van Mercedes-Benz</span></div>
+      <div><span>Revisioni ministeriali</span><span>in sede</span></div>
+      <div><span>Pneumatici e ruote complete</span><span>ricambi originali</span></div>
+      <div><span>Noleggio a lungo termine</span><span>anche OMODA | JAECOO</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sedi" style="padding-top:0">
+  <h2 class="rv">Due sedi, un numero.</h2>
+  <div class="sedi">
+    <article class="sede rv"><h3>Bergamo</h3><p class="ad">Via C. Correnti 21, vicino al Rondò delle Valli</p><table>
+      <tr><td>Vendita Mercedes-Benz e AMG</td><td>lun-sab 8:30-19:00</td></tr><tr><td>Service</td><td>lun-ven 8:00-18:00<br>sab 8:00-12:00</td></tr><tr><td>Ricambi</td><td>lun-ven 8:30-12:30, 14:00-18:00</td></tr></table></article>
+    <article class="sede rv"><h3>Zingonia-Verdellino</h3><p class="ad">Via Vienna 20/A, la sede storica del gruppo</p><table>
+      <tr><td>Vendita Mercedes-Benz, OMODA | JAECOO</td><td>lun-sab 8:30-12:30, 14:00-19:00</td></tr><tr><td>Service</td><td>lun-ven 8:00-12:00, 14:00-18:00</td></tr><tr><td>Ricambi</td><td>lun-ven 8:30-12:30, 14:00-18:00</td></tr></table></article>
+  </div>
+</section>
+
+<section class="wa" id="whatsapp">
+  <div class="sec">
+    <div><h2>Scrivici: rispondiamo subito.</h2><p class="sub">Il messaggio arriva al WhatsApp Business di Lodauto. Vendita 035 4232611, Service 035 4232610.</p></div>
+    <div class="box">
+      <div class="lb">Ti serve</div><div class="seg" id="wW"><button class="on">un preventivo</button><button>un test drive</button><button>il tagliando</button><button>il noleggio</button></div>
+      <div class="lb">Sede</div><div class="seg" id="wS"><button class="on">Bergamo</button><button>Zingonia</button></div>
+      <div class="bub" id="bub"></div>
+      <a class="btn p" id="go" href="#" target="_blank" rel="noopener">Apri WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="in"><div><b>Lodauto S.p.A.</b><br>P.IVA 00226060168 · info@lodauto.it</div><div><b>Questa è una demo</b><br>Restyling dimostrativo non ufficiale, realizzato da CarlHost. Non indicizzato.</div></div></footer>
+
+<script>
+/* hours in minutes, per weekday 0=Sun..6=Sat */
+const WD=[1,2,3,4,5],WS=[1,2,3,4,5,6];
+const H={bg:{vendita:{d:WS,r:[[510,1140]]},service:{d:WD,r:[[480,1080]],sat:[[480,720]]},ricambi:{d:WD,r:[[510,750],[840,1080]]}},
+ zg:{vendita:{d:WS,r:[[510,750],[840,1140]]},service:{d:WD,r:[[480,720],[840,1080]]},ricambi:{d:WD,r:[[510,750],[840,1080]]}}};
+function ranges(s,rep,day){const h=H[s][rep];if(h.sat&&day===6)return h.sat;return h.d.includes(day)?h.r:[];}
+function romeNow(){const p=new Intl.DateTimeFormat("it-IT",{timeZone:"Europe/Rome",hour:"2-digit",minute:"2-digit",weekday:"short",hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;const wd=["dom","lun","mar","mer","gio","ven","sab"].indexOf(g("weekday").slice(0,3).toLowerCase());return{d:wd,m:(+g("hour"))%24*60+(+g("minute")),txt:g("hour")+":"+g("minute")};}
+const fmt=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+let sede="bg",rep="vendita";
+function status(){const n=romeNow();const rs=ranges(sede,rep,n.d);const open=rs.find(([a,b])=>n.m>=a&&n.m<b);
+ let next="";if(open)next="chiude alle "+fmt(open[1]);else{const later=rs.find(([a])=>a>n.m);if(later)next="riapre alle "+fmt(later[0]);else{for(let k=1;k<8;k++){const d=(n.d+k)%7,r=ranges(sede,rep,d);if(r.length){next="riapre "+["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"][d]+" alle "+fmt(r[0][0]);break;}}}}
+ document.getElementById("now").textContent=n.txt;const st=document.getElementById("st");st.classList.toggle("off",!open);st.querySelector("span").textContent=(open?"Aperto ora":"Chiuso ora")+" · "+{vendita:"Vendita",service:"Service",ricambi:"Ricambi"}[rep];document.getElementById("nx").textContent=next;
+ window.__dial={m:n.m,rs};}
+setInterval(status,20000);status();
+[["sSede",v=>sede=v],["sRep",v=>rep=v]].forEach(([id,s])=>document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));s(b.dataset.v);status();window.__dialChanged&&window.__dialChanged();}));
+let w1="un preventivo",w2="Bergamo";
+function upd(){const t=`Salve, vorrei ${w1} presso la sede Lodauto di ${w2}.`;document.getElementById("bub").textContent=t;document.getElementById("go").href="https://wa.me/390354232616?text="+encodeURIComponent(t);}
+[["wW",v=>w1=v],["wS",v=>w2=v]].forEach(([id,s])=>document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));s(b.textContent);upd();}));upd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas=document.getElementById("gl");
+let r;try{r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){}
+if(r){
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,-1.2,11);cam.lookAt(0,0,0);
+const G=new THREE.Group();scene.add(G);
+const chrome=new THREE.MeshPhysicalMaterial({color:0xdfe3e8,metalness:1,roughness:.18,clearcoat:1,clearcoatRoughness:.08});
+const satin=new THREE.MeshPhysicalMaterial({color:0xb8bec6,metalness:1,roughness:.42});
+// bezel
+const bezel=new THREE.Mesh(new THREE.TorusGeometry(3.05,.2,48,180),chrome);G.add(bezel);
+const lip=new THREE.Mesh(new THREE.TorusGeometry(2.83,.05,24,180),satin);lip.position.z=.06;G.add(lip);
+// face
+const faceMat=new THREE.ShaderMaterial({uniforms:{},vertexShader:`varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`varying vec2 vP;void main(){float d=length(vP)/2.85;float a=atan(vP.y,vP.x);float brush=.012*sin(a*180.);vec3 c=mix(vec3(.075,.085,.1),vec3(.03,.035,.045),d)+brush;c+=vec3(.04,.06,.08)*smoothstep(.95,.6,d)*.4;gl_FragColor=vec4(c,1.);}`});
+const face=new THREE.Mesh(new THREE.CircleGeometry(2.85,160),faceMat);face.position.z=-.02;G.add(face);
+// ticks: 24h dial, 270 deg sweep from -225 to 45 (like a gauge)
+const START=Math.PI*1.25,SWEEP=-Math.PI*1.5;const ang=m=>START+SWEEP*(m/1440);
+const tickG=new THREE.BoxGeometry(.03,.16,.02),tickM=new THREE.MeshStandardMaterial({color:0xe9edf1,metalness:.6,roughness:.3,emissive:0x2a3440,emissiveIntensity:.4});
+const ticks=new THREE.InstancedMesh(tickG,tickM,97);const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3();
+for(let i=0;i<=96;i++){const a=ang(i*15);const major=i%8===0;s.set(major?1.6:1,major?1.6:.7,1);const rr=major?2.45:2.5;q.setFromAxisAngle(new THREE.Vector3(0,0,1),a-Math.PI/2);m4.compose(new THREE.Vector3(Math.cos(a)*rr,Math.sin(a)*rr,.03),q,s);ticks.setMatrixAt(i,m4);}
+G.add(ticks);
+// hour labels as sprites
+function label(t){const c=document.createElement("canvas");c.width=128;c.height=64;const x=c.getContext("2d");x.fillStyle="#cfd6dd";x.font="600 38px 'Red Hat Display',sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(t,64,34);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));sp.scale.set(.5,.25,1);return sp;}
+[0,4,8,12,16,20,24].forEach(h=>{const a=ang(h*60);const sp=label(h===24?"24":String(h));sp.position.set(Math.cos(a)*2.02,Math.sin(a)*2.02,.05);G.add(sp);});
+// open arcs
+const arcs=new THREE.Group();G.add(arcs);
+const arcMat=new THREE.MeshStandardMaterial({color:0x2E9E6A,emissive:0x2E9E6A,emissiveIntensity:.9,metalness:.2,roughness:.4});
+const arcOff=new THREE.MeshStandardMaterial({color:0x29323b,metalness:.5,roughness:.5});
+function buildArcs(){arcs.clear();const base=new THREE.Mesh(new THREE.TorusGeometry(2.72,.045,12,200,Math.abs(SWEEP)),arcOff);base.rotation.z=START+SWEEP;arcs.add(base);
+ (window.__dial?.rs||[]).forEach(([a,b])=>{const len=Math.abs(SWEEP)*(b-a)/1440;const t=new THREE.Mesh(new THREE.TorusGeometry(2.72,.07,16,120,len),arcMat);t.rotation.z=ang(b);t.position.z=.01;arcs.add(t);});}
+buildArcs();window.__dialChanged=buildArcs;
+// needle
+const needle=new THREE.Group();G.add(needle);
+const nm=new THREE.MeshPhysicalMaterial({color:0xF2F4F6,metalness:.3,roughness:.25,emissive:0xffffff,emissiveIntensity:.12});
+const blade=new THREE.Mesh(new THREE.BoxGeometry(2.45,.045,.05),nm);blade.position.x=1.1;needle.add(blade);
+const hub=new THREE.Mesh(new THREE.CylinderGeometry(.2,.22,.18,48),chrome);hub.rotation.x=Math.PI/2;hub.position.z=.1;needle.add(hub);
+needle.position.z=.08;
+// glass
+const glass=new THREE.Mesh(new THREE.CircleGeometry(2.9,96),new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,roughness:.05,thickness:.2,transparent:true,opacity:.18,clearcoat:1}));glass.position.z=.3;G.add(glass);
+scene.add(new THREE.AmbientLight(0xffffff,.4));const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(-4,6,8);scene.add(key);
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener("resize",resize);resize();
+let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+let cur=ang(0),t0=performance.now();
+function frame(){const target=ang(window.__dial?.m??0);const intro=reduce?1:Math.min(1,(performance.now()-t0)/1600);
+ const sweep=intro<1?ang(1440*Math.sin(intro*Math.PI))*1:target;cur+=((intro<1?sweep:target)-cur)*(reduce?1:.12);needle.rotation.z=cur;
+ G.rotation.y+=((mx*.35)-G.rotation.y)*.05;G.rotation.x+=((my*.25-.12)-G.rotation.x)*.05;
+ r.render(scene,cam);requestAnimationFrame(frame);}
+frame();
+}
+</script>
+</body>
+</html>
