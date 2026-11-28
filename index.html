@@ -158,10 +158,11 @@ footer b{color:#fff;display:block;margin-bottom:8px}
  .nav-in{height:64px;width:calc(100% - 32px)}
  .nav.open ul{display:flex;position:absolute;top:64px;left:12px;right:12px;flex-direction:column;background:rgba(11,12,14,.97);border-radius:18px;padding:10px}
  .wrap{width:calc(100% - 32px)}
- .hero{height:auto;min-height:100svh}
- .hero-in{width:calc(100% - 32px);justify-content:flex-start;padding:110px 0 0;height:auto}
+ .hero{height:auto;min-height:100svh;display:flex;flex-direction:column}
+ .hero-in{width:calc(100% - 32px);justify-content:flex-start;padding:110px 0 0;height:auto;order:1}
+ #gl{position:relative;order:2;height:min(110vw,440px);inset:auto}
  .hero h1{font-size:46px}
- .live{position:relative;right:auto;bottom:auto;margin:58vh 16px 24px;align-items:stretch}
+ .live{position:relative;right:auto;bottom:auto;margin:0 16px 24px;align-items:stretch;order:3}
  .seg{justify-content:space-between}.seg button{flex:1;padding:9px 8px}
  .st{flex-direction:column}.sc{min-width:0}
  .sec{padding:80px 0}
@@ -384,7 +385,7 @@ const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-20,30,10);s
 const rim=new THREE.DirectionalLight(0x9fb8ff,1.2);rim.position.set(25,10,-20);scene.add(rim);
 
 let W=0,H=0;
-function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;if(mob())cam.setViewOffset(W,H,0,-H*.02,W,H);else cam.setViewOffset(W,H,-W*.2,H*.02,W,H);cam.updateProjectionMatrix()}
+function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;if(mob())cam.clearViewOffset();else cam.setViewOffset(W,H,-W*.2,H*.02,W,H);cam.updateProjectionMatrix()}
 addEventListener("resize",size);new ResizeObserver(size).observe(cv);size();
 let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
@@ -398,7 +399,7 @@ function frame(fd){const now=performance.now(),dt=fd??Math.min(.05,(now-last)/10
  const intro=Math.min(1,t/3.2),e=1-Math.pow(1-intro,3);
  ry+=((mx*.35+Math.sin(t*.25)*.08)-ry)*Math.min(1,dt*2);rx+=((my*.18)-rx)*Math.min(1,dt*2);
  watch.rotation.set(-.15+rx+(1-e)*.8,ry-.25+(1-e)*1.2,0);
- const dist=mob()?84:64;cam.position.set(0,dist*.82,dist*.62+(1-e)*30);cam.lookAt(0,0,2);
+ const dist=mob()?70:64;cam.position.set(0,dist*.82,dist*.62+(1-e)*30);cam.lookAt(0,0,2);
  R.render(scene,cam)}
 function loop(){if(vis)frame();requestAnimationFrame(loop)}
 loop();window.__g={frame};
